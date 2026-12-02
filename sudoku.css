@@ -1,0 +1,210 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    background-color: #0d0d0d;
+    background-image: url('Fondo4.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+  }
+  
+  .tarjeta-juego {
+    background-color: #1c1c1c;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.25);
+    border: 1px solid #faa0cd;
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  h1 {
+    color: #faa0cd;
+    margin-bottom: 5px;
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+  
+  .subtitulo {
+    text-align: center;
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-bottom: 18px;
+  }
+  
+  .controles-superiores, .controles-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    width: 100%;
+  }
+  
+  select {
+    background-color: #2b2b2b;
+    border: 1px solid #444444;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #ffffff;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  select:focus {
+    border-color: #ff69b4;
+  }
+  
+  button {
+    background-color: #faa0cd;
+    color: #000000;
+    border: none;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  
+  button:hover {
+    background-color: #ff69b4;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+  }
+  
+  .btn-secundario {
+    background-color: transparent;
+    color: #faa0cd;
+    border: 1px solid #faa0cd;
+  }
+  
+  .btn-secundario:hover {
+    background-color: #faa0cd;
+    color: #000000;
+  }
+  
+  .controles-info span {
+    font-size: 14px;
+    color: #cccccc;
+    margin: 0 8px;
+  }
+  
+  .controles-info strong {
+    color: #ff69b4;
+  }
+  
+  /* Cuadrícula 9x9 */
+  #tablero {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    width: 100%;
+    max-width: 396px;
+    aspect-ratio: 1 / 1;
+    background-color: #141414;
+    border: 2px solid #faa0cd;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  
+  .celda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    border: 1px solid #333333;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s;
+  }
+  
+  /* Divisiones de bloques 3x3 */
+  .borde-derecho {
+    border-right: 2px solid #faa0cd;
+  }
+  
+  .borde-inferior {
+    border-bottom: 2px solid #faa0cd;
+  }
+  
+  .celda.fija {
+    color: #ffffff;
+    font-weight: bold;
+  }
+  
+  .celda.usuario {
+    color: #faa0cd;
+    font-weight: 600;
+  }
+  
+  .celda.resaltada {
+    background-color: #262626;
+  }
+  
+  .celda.mismo-numero {
+    background-color: rgba(250, 160, 205, 0.22);
+  }
+  
+  .celda.seleccionada {
+    background-color: rgba(255, 105, 180, 0.4) !important;
+    outline: 1px solid #ff69b4;
+  }
+  
+  .celda.error {
+    color: #ff4d6d;
+    background-color: rgba(255, 77, 109, 0.18);
+  }
+  
+  /* Botonera num inferior */
+  .teclado-numeros {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    width: 100%;
+    max-width: 396px;
+  }
+  
+  .teclado-numeros button {
+    padding: 10px 0;
+    font-size: 15px;
+    background-color: #2b2b2b;
+    color: #faa0cd;
+    border: 1px solid #444444;
+  }
+  
+  .teclado-numeros button:hover {
+    background-color: #faa0cd;
+    color: #000000;
+  }
+  
+  .teclado-numeros .btn-borrar {
+    color: #ff69b4;
+  }
+  
+  #mensaje {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #faa0cd;
+    min-height: 22px;
+    text-align: center;
+    font-size: 14px;
+  }
+  

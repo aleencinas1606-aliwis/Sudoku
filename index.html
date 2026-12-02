@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="sudoku.css">
+</head>
+<body>
+
+  <div class="tarjeta-juego">
+    <h1>SUDOKU</h1>
+    <p class="subtitulo">Completa la cuadrícula del 1 al 9 sin repetir números en filas, columnas ni bloques</p>
+
+    <div class="controles-superiores">
+      <select id="dificultad" onchange="nuevoJuego()">
+        <option value="30">Fácil</option>
+        <option value="42" selected>Normal</option>
+        <option value="52">Difícil</option>
+      </select>
+
+      <button onclick="nuevoJuego()">Nuevo tablero</button>
+      <button class="btn-secundario" onclick="darPista()">Pista (<span id="pistasRestantes">3</span>)</button>
+    </div>
+
+    <div class="controles-info">
+      <span>Errores: <strong id="errores">0</strong>/3</span>
+      <span>Tiempo: <strong id="tiempo">00:00</strong></span>
+    </div>
+
+    <!-- Tablero 9x9 -->
+    <div id="tablero"></div>
+
+    <!-- teclado numerico -->
+    <div class="teclado-numeros">
+      <button onclick="ingresarNumero(1)">1</button>
+      <button onclick="ingresarNumero(2)">2</button>
+      <button onclick="ingresarNumero(3)">3</button>
+      <button onclick="ingresarNumero(4)">4</button>
+      <button onclick="ingresarNumero(5)">5</button>
+      <button onclick="ingresarNumero(6)">6</button>
+      <button onclick="ingresarNumero(7)">7</button>
+      <button onclick="ingresarNumero(8)">8</button>
+      <button onclick="ingresarNumero(9)">9</button>
+      <button class="btn-borrar" onclick="ingresarNumero(0)">⌫</button>
+    </div>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script src="sudoku.js"></script>
+</body>
+</html>
